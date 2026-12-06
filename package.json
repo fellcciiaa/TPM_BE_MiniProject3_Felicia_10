@@ -1,0 +1,10 @@
+{
+  "name": "tpm-be-miniproject1-bank-benih-komunitas",
+  "version": "1.0.0",
+  "description": "Prototype frontend Bank Benih Komunitas (HTML + Vanilla JS ES Modules)",
+  "type": "module",
+  "scripts": {
+    "start": "npx live-server --port=5500"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bank Benih Komunitas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="masthead">
+    <h1>Bank Benih Komunitas</h1>
+    <p>Catat benih yang kamu miliki, lalu tukar atau hibahkan ke tetangga untuk musim tanam berikutnya.</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel" aria-labelledby="form-title">
+      <h2 id="form-title">Catat benih</h2>
+
+      <form id="seed-form" novalidate>
+        <div class="field">
+          <label for="name">Nama benih</label>
+          <input id="name" name="name" type="text" placeholder="mis. Cabai rawit" autocomplete="off" />
+          <p class="error" id="err-name" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="category">Kategori</label>
+          <select id="category" name="category">
+            <option value="">Pilih kategori</option>
+            <option value="sayur">Sayuran</option>
+            <option value="buah">Buah</option>
+            <option value="herbal">Herbal & bumbu</option>
+            <option value="hias">Tanaman hias</option>
+          </select>
+          <p class="error" id="err-category" role="alert"></p>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="quantity">Jumlah bungkus</label>
+            <input id="quantity" name="quantity" type="number" min="1" max="999" step="1" />
+            <p class="error" id="err-quantity" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="harvestDate">Tanggal panen benih</label>
+            <input id="harvestDate" name="harvestDate" type="date" />
+            <p class="error" id="err-harvestDate" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="email">Email pemilik</label>
+          <input id="email" name="email" type="email" placeholder="nama@contoh.com" autocomplete="off" />
+          <p class="error" id="err-email" role="alert"></p>
+        </div>
+
+        <fieldset class="field">
+          <legend>Benih ini untuk</legend>
+          <label class="choice"><input type="radio" name="mode" value="tukar" /> Ditukar</label>
+          <label class="choice"><input type="radio" name="mode" value="hibah" /> Dihibahkan</label>
+          <p class="error" id="err-mode" role="alert"></p>
+        </fieldset>
+
+        <div class="field">
+          <label for="notes">Catatan (opsional)</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Cara simpan, asal benih, dll."></textarea>
+          <p class="error" id="err-notes" role="alert"></p>
+        </div>
+
+        <label class="choice sim">
+          <input type="checkbox" id="simulate-fail" /> Simulasikan gangguan jaringan (uji try/catch)
+        </label>
+
+        <div class="actions">
+          <button type="submit" id="submit-btn" class="btn primary">Simpan benih</button>
+          <button type="button" id="cancel-edit-btn" class="btn" hidden>Batal edit</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="list-title">
+      <h2 id="list-title">Koleksi benih</h2>
+      <p id="summary" class="summary"></p>
+
+      <div class="toolbar">
+        <label class="sr-only" for="search">Cari benih</label>
+        <input id="search" type="search" placeholder="Cari nama benih" />
+        <label class="sr-only" for="filter-category">Filter kategori</label>
+        <select id="filter-category">
+          <option value="semua">Semua kategori</option>
+          <option value="sayur">Sayuran</option>
+          <option value="buah">Buah</option>
+          <option value="herbal">Herbal & bumbu</option>
+          <option value="hias">Tanaman hias</option>
+        </select>
+      </div>
+
+      <p id="loading" class="loading" hidden>Memuat koleksi benih…</p>
+      <ul id="seed-list" class="seed-list"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
